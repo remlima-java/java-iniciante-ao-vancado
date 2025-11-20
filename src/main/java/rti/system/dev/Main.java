@@ -1,17 +1,43 @@
 package rti.system.dev;
 
+import rti.system.dev.domain.Bairro;
+import rti.system.dev.domain.Cidade;
+import rti.system.dev.domain.Pessoa;
+import rti.system.dev.domain.Rua;
+
+import java.util.ArrayList;
+
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+        Pessoa rafael = new Pessoa();
+
+        rafael.nome = "Rafael";
+        rafael.idade = 35;
+
+        Cidade cidade = new Cidade();
+        cidade.nome = "São José dos campos - SP";
+
+        ArrayList<Bairro> bairros = new ArrayList<>();
+        ArrayList<Rua> ruas = new ArrayList<>();
+
+        Bairro bairro = new Bairro();
+        Bairro bairro2 = new Bairro();
+        bairro2.nome = "Dom Pedro 1";
+        bairro.nome = "Aquarius";
+        Rua rua = new Rua();
+        rua.nome = "Das pescadas";
+        ruas.add(rua);
+
+        bairros.add(bairro);
+        bairros.add(bairro2);
+        bairro.ruas = ruas;
+        cidade.bairros = bairros;
+
+        rafael.cidade = cidade;
+
+        System.out.println("Nome: " + rafael.nome + " mora em: " + rafael.cidade.nome + " no bairro: " + rafael.cidade.bairros.get(0) + " e: " + rafael.cidade.bairros.get(1) + " rua: " + rafael.cidade.bairros.getFirst().ruas.getFirst());
     }
 }
